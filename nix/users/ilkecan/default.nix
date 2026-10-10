@@ -43,6 +43,7 @@ in
     page
     patchelf
     python3
+    nodejs_latest
     ripgrep
     difftastic
     scrcpy
