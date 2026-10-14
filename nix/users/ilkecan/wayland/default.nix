@@ -40,6 +40,7 @@ in
       wayfreeze # https://github.com/Jappie3/wayfreeze
       wev
       wl-clipboard-rs
+      wooz # https://github.com/negrel/wooz
       xeyes
       xwayland-satellite # https://github.com/Supreeeme/xwayland-satellite
     ];
