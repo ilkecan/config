@@ -5,6 +5,7 @@
 
 {
   home.packages = with pkgs; [
+    localsend
     transmission_4-gtk
     wget
   ];
