@@ -49,22 +49,22 @@
         systems.follows = "systems";
       };
     };
-    dankcalendar = {
-      url = "github:AvengeMedia/dankcalendar";
+    dux-calendar = {
+      url = "github:duxlabs-dev/dux-calendar/stable-2.1";
       inputs = {
-        dank-qml-common.follows = "dms/dank-qml-common";
+        dank-qml-common.follows = "dux-shell/dank-qml-common";
         nixpkgs.follows = "nixpkgs";
       };
     };
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
+    dux-shell = {
+      url = "github:duxlabs-dev/dux-shell/stable-2.1";
       inputs = {
         flake-compat.follows = "flake-compat";
         nixpkgs.follows = "nixpkgs";
       };
     };
-    dms-plugin-registry = {
-      url = "github:AvengeMedia/dms-plugin-registry";
+    dux-plugin-registry = {
+      url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-parts = {

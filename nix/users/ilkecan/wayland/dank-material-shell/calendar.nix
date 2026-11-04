@@ -6,7 +6,7 @@
 {
   programs.dank-calendar = {
     enable = true;
-    package = pkgs.unstable.dankcalendar;
+    package = pkgs.unstable.dux-calendar;
     systemd.enable = true;
     settings = {
     };
