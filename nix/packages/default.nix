@@ -6,6 +6,8 @@
 
 let
   inherit (lib)
+    optionalAttrs
+    pathExists
     removeSuffix
     ;
 
@@ -60,13 +62,16 @@ import inputs.nixpkgs {
 
     (_final: prev: {
       patched =
-        prev.patched
-        // importTree {
+        let
           root = ./patched;
-          depth = 1;
-          importFn = x: prev.patched.callPackage x { };
-          normalizeNameFn = removeSuffix ".nix";
-        };
+          attrs = importTree {
+            inherit root;
+            depth = 1;
+            importFn = x: prev.patched.callPackage x { };
+            normalizeNameFn = removeSuffix ".nix";
+          };
+        in
+        prev.patched // optionalAttrs (pathExists root) attrs;
     })
   ];
 }
