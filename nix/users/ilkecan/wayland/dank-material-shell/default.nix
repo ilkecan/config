@@ -16,12 +16,12 @@ in
   imports = importsFromDirectory ./.;
 
   home.packages = with pkgs; [
-    unstable.dsearch
+    unstable.dux-search
   ];
 
   programs.dank-material-shell = {
     enable = true;
-    package = pkgs.unstable.dms-shell;
+    package = pkgs.unstable.dux-shell;
 
     # Core features
     enableAudioWavelength = true; # Audio visualizer (cava)
