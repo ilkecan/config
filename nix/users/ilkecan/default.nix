@@ -23,11 +23,12 @@ in
 
   home.packages = with pkgs; [
     anki # https://github.com/ankitects/anki
+    diff-pdf # https://github.com/vslavik/diff-pdf
+    img2pdf # https://gitlab.mister-muffin.de/josch/img2pdf
     overskride # https://github.com/kaii-lb/overskride
     pwvucontrol
     ruffle # https://github.com/ruffle-rs/ruffle
     telegram-desktop # https://github.com/NixOS/nixpkgs/issues/497549
-    diff-pdf # https://github.com/vslavik/diff-pdf
 
     ast-grep # https://github.com/ast-grep/ast-grep
     bottom
