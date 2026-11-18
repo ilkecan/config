@@ -1,5 +1,6 @@
 {
   lib,
+  config,
   ...
 }:
 
@@ -11,6 +12,8 @@ let
   inherit (lib._.ilkecan)
     importsFromDirectory
     ;
+
+  terminal = config.home.defaultTerminal.meta.mainProgram;
 in
 {
   imports = importsFromDirectory ./.;
@@ -19,8 +22,8 @@ in
     "Ctrl+WheelScrollLeft".action.focus-monitor-left = [ ];
     "Ctrl+WheelScrollRight".action.focus-monitor-right = [ ];
     "Mod+Return" = {
-      hotkey-overlay.title = "Open a Terminal: alacritty";
-      action.spawn = "alacritty";
+      hotkey-overlay.title = "Open a Terminal: ${terminal}";
+      action.spawn = terminal;
     };
 
     "Print".action = mkForce {

@@ -63,10 +63,6 @@ in
     ];
   };
 
-  programs = {
-    alacritty.enable = true;
-  };
-
   services = {
     udiskie = {
       enable = true;
