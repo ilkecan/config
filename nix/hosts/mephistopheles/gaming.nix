@@ -56,6 +56,7 @@ in
     wine = {
       # https://github.com/fufexan/nix-gaming/blob/master/modules/wine.nix
       enable = true;
+      package = pkgs.wineWow64Packages.stable; # default `pkgs.wine` is 32-bit only
       binfmt = true;
       ntsync = true;
     };
