@@ -24,6 +24,7 @@ in
   home.packages = with pkgs; [
     anki # https://github.com/ankitects/anki
     diff-pdf # https://github.com/vslavik/diff-pdf
+    gmailctl # https://github.com/mbrt/gmailctl
     img2pdf # https://gitlab.mister-muffin.de/josch/img2pdf
     overskride # https://github.com/kaii-lb/overskride
     pwvucontrol
