@@ -65,9 +65,7 @@ in
       min_keyword_length = 3;
       opts = {
         dictionary_files = [
-          # TODO: use stable once moraxyc's NUR repo evaluates on stable nixpkgs again
-          # https://github.com/Moraxyc/nur-packages/issues/26
-          "${pkgs.unstable.nur.repos.moraxyc.english-words}/share/english-words/words_alpha.txt"
+          "${pkgs.nur.repos.moraxyc.english-words}/share/english-words/words_alpha.txt"
         ];
       };
     };
