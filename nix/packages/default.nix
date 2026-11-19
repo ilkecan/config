@@ -28,13 +28,6 @@ import inputs.nixpkgs {
 
   overlays = [
     (final: _prev: {
-      inherit (final.unstable)
-        logitech-udev-rules
-        solaar
-        ;
-    })
-
-    (final: _prev: {
       unstable = import inputs.nixpkgs-unstable {
         inherit localSystem;
         inherit (final) config;
