@@ -38,6 +38,7 @@ import inputs.nixpkgs {
       unstable = import inputs.nixpkgs-unstable {
         inherit localSystem;
         inherit (final) config;
+        overlays = [ inputs.nur.overlays.default ];
       };
     })
 

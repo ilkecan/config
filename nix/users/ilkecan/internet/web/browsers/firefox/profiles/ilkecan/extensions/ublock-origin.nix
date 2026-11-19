@@ -26,6 +26,7 @@
         "https://ublockorigin.github.io/*"
         "menus"
         "privacy"
+        "publicSuffix"
         "storage"
         "tabs"
         "unlimitedStorage"
