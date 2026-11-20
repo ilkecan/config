@@ -61,7 +61,7 @@ in
 {
   flake.homeConfigurations = {
     ilkecan =
-      mkHomeConfiguration "x86_64-linux" "${self}/nix/users/ilkecan"
+      mkHomeConfiguration "x86_64-linux" "${self}/nix/homes/ilkecan@mephistopheles"
         config.flake.nixosConfigurations.mephistopheles.config;
   };
 }
