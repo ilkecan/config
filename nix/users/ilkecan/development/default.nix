@@ -15,7 +15,7 @@ in
   home.packages = with pkgs; [
     unstable.devenv
     prek # https://github.com/j178/prek
-    pkgs.patched.yaak # Error: Expected exactly one .wasm file in the compiler artifact, but found []
+    yaak
   ];
 
   programs = {
