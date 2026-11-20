@@ -20,6 +20,10 @@ in
         extraArgs = "-system-composer";
       };
 
+      extraPackages = with pkgs; [
+        setxkbmap # set gamescope's Xwayland keymap before Proton starts (it boots as `us` QWERTY)
+      ];
+
       platformOptimizations = {
         # https://github.com/fufexan/nix-gaming#platform-optimizations
         enable = true;
