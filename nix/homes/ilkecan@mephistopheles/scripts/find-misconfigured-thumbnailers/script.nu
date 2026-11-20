@@ -1,5 +1,3 @@
-#!/usr/bin/env nu
-
 def get-pnames []: nothing -> list<string> {
     nix-locate "/share/thumbnailers/" --minimal
     | lines
@@ -21,7 +19,7 @@ def find-thumbnailers [channel: string]: list<string> -> list<path> {
     } | flatten
 }
 
-def find-unpatched-thumbnailers []: list<path> -> nothing {
+def find-unpatched-thumbnailers []: list<path> -> list<path> {
     $in | where {|thumbnailer|
         open --raw $thumbnailer
         | lines

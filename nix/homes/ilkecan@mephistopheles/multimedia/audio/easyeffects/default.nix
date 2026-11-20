@@ -21,4 +21,9 @@ in
       depth = 1;
     };
   };
+
+  xdg.dataFile."easyeffects/autoload" = {
+    source = ./autoload;
+    recursive = true;
+  };
 }

@@ -51,4 +51,9 @@ in
     settings = {
     };
   };
+
+  xdg.configFile = {
+    "niri/dms/binds.kdl".source = ./binds.kdl;
+    "niri/dms/outputs.kdl".source = ./outputs.kdl;
+  };
 }
