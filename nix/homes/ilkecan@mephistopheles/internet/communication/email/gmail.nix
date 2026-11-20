@@ -9,6 +9,6 @@
       gmailctl # https://github.com/mbrt/gmailctl
     ];
 
-    file.".gmailctl/config.jsonnet".source = "${../../../dotfiles}/.gmailctl/config.jsonnet";
+    file.".gmailctl/config.jsonnet".source = ./gmailctl.jsonnet;
   };
 }

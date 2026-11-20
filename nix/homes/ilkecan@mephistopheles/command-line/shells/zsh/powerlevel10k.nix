@@ -37,8 +37,9 @@ in
     ''
       source "${pkg}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme"
 
-      # To customize prompt, run `p10k configure` or edit "$ZDOTDIR"/.p10k.zsh.
-      [[ ! -f "$ZDOTDIR"/.p10k.zsh ]] || source "$ZDOTDIR"/.p10k.zsh
+      source "$ZDOTDIR"/.p10k.zsh
     ''
   ];
+
+  home.file."${config.programs.zsh.dotDir}/.p10k.zsh".source = ./p10k.zsh;
 }
