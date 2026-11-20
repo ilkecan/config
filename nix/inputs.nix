@@ -21,7 +21,6 @@ let
   inherit (lib._.ilkecan)
     importTree
     isFlake
-    isPatchedFlakeInput
     resolveFlakeLockNodeName
     ;
 
@@ -39,17 +38,17 @@ let
     {
       srcPath,
       sourceInfo,
-      inputs',
+      flakeInputs,
     }:
     let
       flake = import "${srcPath}/flake.nix";
-      outputs = flake.outputs ({ inherit self; } // inputs');
+      outputs = flake.outputs ({ inherit self; } // flakeInputs);
       self =
         outputs
         // sourceInfo
         // {
           _type = "flake";
-          inputs = inputs';
+          inputs = flakeInputs;
           inherit sourceInfo outputs;
         };
     in
@@ -89,20 +88,25 @@ let
     mkFlake {
       srcPath = src';
       inherit sourceInfo;
-      inputs' = mapAttrs (
+      flakeInputs = mapAttrs (
         localName: resolveInput (resolveNodeName nodes.${topLevelNodeNames.${input}}.inputs.${localName})
       ) src.inputs;
     };
 
-  # Patch configurations from ./inputs/ that actually apply changes. importFn
-  # calls patchInput for every spec file; isPatchedFlakeInput filters out specs with
-  # no patches (where applyPatches returns the original src unchanged).
-  patchedInputs = filterAttrs (_: isPatchedFlakeInput) (importTree {
+  patchSpecs = importTree {
     root = ./inputs;
     depth = 1;
-    importFn = x: patchInput (import x);
     normalizeNameFn = removeSuffix ".nix";
-  });
+  };
+
+  hasPatches = spec: spec.pulls != [ ] || spec.patches or [ ] != [ ];
+  patchedInputs = mapAttrs (_: patchInput) (filterAttrs (_: hasPatches) patchSpecs);
+
+  # Additive inputs (e.g. nixpkgs-patched) must always exist; without patches
+  # they alias their source input.
+  additiveInputs = mapAttrs (
+    name: spec: patchedInputs.${name} or resolvedTopLevel.${spec.input or spec.name}
+  ) (removeAttrs patchSpecs (attrNames inputs'));
 
   lockFile = importJSON ../flake.lock;
   inherit (lockFile) nodes root;
@@ -145,7 +149,7 @@ let
       mkFlake {
         srcPath = input.outPath;
         sourceInfo = input.sourceInfo;
-        inputs' = mapAttrs (
+        flakeInputs = mapAttrs (
           localName: resolveInput (resolveNodeName nodes.${nodeName}.inputs.${localName})
         ) input.inputs;
       }
@@ -165,7 +169,7 @@ let
     )
   ) inputs';
 
-  # Maps each top-level input's lock node name ->  its canonical resolved version.
+  # Maps each top-level input's lock node name -> its canonical resolved version.
   # Transitive followers share the same lock node name, so they get the same thunk.
   nodeNameMapping = mapAttrs' (
     name: _: nameValuePair topLevelNodeNames.${name} resolvedTopLevel.${name}
@@ -180,10 +184,10 @@ let
     nodeNameMapping.${nodeName}
       or (if nodeDirtiness.${nodeName} then resolveFlake nodeName input else input);
 
-  # Merges additive patched inputs (e.g. nixpkgs-patched) with the resolved
-  # top-level inputs. Additive inputs are not present in inputs' so they would
-  # otherwise be dropped; this merge ensures they are exported alongside the rest.
-  resolvedInputs = patchedInputs // resolvedTopLevel;
+  # Merges additive inputs (e.g. nixpkgs-patched) with the resolved top-level
+  # inputs. Additive inputs are not present in inputs' so they would otherwise
+  # be dropped; this merge ensures they are exported alongside the rest.
+  resolvedInputs = additiveInputs // resolvedTopLevel;
 in
 {
   self = inputs.self // {
