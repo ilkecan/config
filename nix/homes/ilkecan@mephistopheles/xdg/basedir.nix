@@ -1,7 +1,5 @@
 {
-  config,
   lib,
-  self',
   ...
 }:
 
@@ -39,14 +37,12 @@ let
       };
     in
     listToAttrs (map toXdgFile (listFilesRecursive dir));
-
-  user = config.home.username;
 in
 {
   xdg = {
-    binFile = toXdgFiles "${self'}/nix/users/${user}/dotfiles/.local/bin";
-    configFile = toXdgFiles "${self'}/nix/users/${user}/dotfiles/.config";
-    dataFile = toXdgFiles "${self'}/nix/users/${user}/dotfiles/.local/share";
+    binFile = toXdgFiles "${../dotfiles}/.local/bin";
+    configFile = toXdgFiles "${../dotfiles}/.config";
+    dataFile = toXdgFiles "${../dotfiles}/.local/share";
 
     localBinInPath = true; # https://github.com/nix-community/home-manager/pull/9067
   };
