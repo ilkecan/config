@@ -81,9 +81,20 @@ let
         allowSubstitutes = true;
       };
 
-      sourceInfo = src.sourceInfo // {
-        inherit (src') outPath;
-      };
+      # The upstream narHash and rev no longer describe the patched tree. Mark
+      # the rev dirty like Nix does for a modified git checkout. Drop narHash:
+      # computing it needs another IFD and nothing reads it.
+      sourceInfo =
+        removeAttrs src.sourceInfo [
+          "narHash"
+          "rev"
+          "shortRev"
+        ]
+        // {
+          inherit (src') outPath;
+          dirtyRev = "${src.sourceInfo.rev}-dirty";
+          dirtyShortRev = "${src.sourceInfo.shortRev}-dirty";
+        };
     in
     mkFlake {
       srcPath = src';
