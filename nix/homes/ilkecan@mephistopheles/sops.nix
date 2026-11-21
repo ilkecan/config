@@ -1,20 +1,20 @@
 {
   config,
   self',
+  user,
   ...
 }:
 
 let
   inherit (config.home)
     homeDirectory
-    username
     ;
   cfg = config.sops;
 in
 {
   sops = {
     age.keyFile = "${homeDirectory}/.config/sops/age/keys.txt";
-    defaultSopsFile = "${self'}/secrets/users/${username}.yaml";
+    defaultSopsFile = "${self'}/secrets/users/${user.name}.yaml";
 
     secrets = {
       cachix-auth-token = { };

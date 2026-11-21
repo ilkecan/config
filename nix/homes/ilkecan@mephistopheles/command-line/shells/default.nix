@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   ...
 }:
@@ -11,6 +10,4 @@ let
 in
 {
   imports = importsFromDirectory ./.;
-
-  home.defaultShell = config.programs.zsh.package;
 }

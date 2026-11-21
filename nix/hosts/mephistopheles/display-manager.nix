@@ -1,5 +1,5 @@
 {
-  userConfig,
+  owner,
   ...
 }:
 
@@ -8,7 +8,7 @@
     enable = true;
     settings = {
       initial_session = {
-        user = userConfig.home.username;
+        user = owner.name;
         command = "niri-session";
       };
     };

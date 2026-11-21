@@ -1,5 +1,4 @@
 {
-  config,
   inputs,
   lib,
   pkgs,
@@ -7,10 +6,6 @@
 }:
 
 let
-  inherit (config.home)
-    homeDirectory
-    ;
-
   inherit (lib._.ilkecan)
     importsFromDirectory
     ;
@@ -50,10 +45,7 @@ in
   ];
 
   programs = {
-    nh = {
-      enable = true;
-      flake = "${homeDirectory}/repos/git/github.com/ilkecan/config";
-    };
+    nh.enable = true;
     nix-index.enable = true;
     nix-index-database.comma.enable = true; # https://github.com/nix-community/comma
   };

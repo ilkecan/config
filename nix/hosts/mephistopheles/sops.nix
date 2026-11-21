@@ -23,9 +23,6 @@ in
 
     secrets = {
       github-access-token = { };
-      ilkecan-hashed-password = {
-        neededForUsers = true;
-      };
     };
 
     templates = {

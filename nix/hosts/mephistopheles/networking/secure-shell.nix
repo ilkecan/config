@@ -1,5 +1,5 @@
 {
-  config,
+  owner,
   ...
 }:
 
@@ -12,7 +12,7 @@
     openssh = {
       enable = true;
       settings = {
-        AllowUsers = [ config.users.users.ilkecan.name ];
+        AllowUsers = [ owner.name ];
         KbdInteractiveAuthentication = false;
         PasswordAuthentication = false;
         PermitRootLogin = "no";

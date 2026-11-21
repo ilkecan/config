@@ -1,6 +1,6 @@
 {
+  owner,
   pkgs,
-  userConfig,
   ...
 }:
 
@@ -73,5 +73,5 @@ in
     openFirewall = true;
   };
 
-  users.groups.gamemode.members = [ userConfig.home.username ];
+  users.groups.gamemode.members = [ owner.name ];
 }

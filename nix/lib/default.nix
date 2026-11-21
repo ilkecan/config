@@ -8,9 +8,10 @@ let
   nur = pkgs.nur or (inputs.nur.overlays.default null { inherit lib; }).nur;
 in
 lib.extend (
-  _final: _prev: {
+  final: _prev: {
     _ = {
       ilkecan = nur.repos.ilkecan.lib;
+      repo = import ./repo.nix { lib = final; };
     };
   }
 )

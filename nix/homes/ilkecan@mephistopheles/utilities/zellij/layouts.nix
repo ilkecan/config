@@ -1,6 +1,6 @@
 {
-  config,
   lib,
+  user,
   ...
 }:
 
@@ -53,7 +53,7 @@ let
     };
 
     shell = {
-      pane._props.command = config.home.defaultShell.meta.mainProgram;
+      pane._props.command = user.shell.meta.mainProgram;
     };
   };
 

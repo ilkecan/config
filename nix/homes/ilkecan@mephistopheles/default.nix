@@ -1,13 +1,10 @@
 {
-  config,
   lib,
   pkgs,
   ...
 }:
 
 let
-  cfg = config.home;
-
   inherit (lib._.ilkecan)
     importsFromDirectory
     ;
@@ -15,11 +12,6 @@ in
 
 {
   imports = importsFromDirectory ./.;
-
-  # Home Manager needs a bit of information about you and the
-  # paths it should manage.
-  home.username = "ilkecan";
-  home.homeDirectory = "/home/${cfg.username}";
 
   home.packages = with pkgs; [
     anki # https://github.com/ankitects/anki

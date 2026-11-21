@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  userConfig,
+  owner,
   ...
 }:
 
@@ -24,5 +24,5 @@ in
     power-profiles-daemon.enable = true; # https://danklinux.com/docs/dankmaterialshell/cli-doctor#power-profiles-daemon
   };
 
-  users.groups.${config.hardware.i2c.group}.members = [ userConfig.home.username ];
+  users.groups.${config.hardware.i2c.group}.members = [ owner.name ];
 }

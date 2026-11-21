@@ -1,0 +1,4 @@
+[data]
+shell = "zsh"
+terminal = "alacritty"
+configFlake = "repos/git/github.com/ilkecan/config"
