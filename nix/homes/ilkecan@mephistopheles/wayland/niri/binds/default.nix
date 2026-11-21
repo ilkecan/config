@@ -1,6 +1,6 @@
 {
   lib,
-  config,
+  user,
   ...
 }:
 
@@ -13,7 +13,7 @@ let
     importsFromDirectory
     ;
 
-  terminal = config.home.defaultTerminal.meta.mainProgram;
+  terminal = user.terminal.meta.mainProgram;
 in
 {
   imports = importsFromDirectory ./.;

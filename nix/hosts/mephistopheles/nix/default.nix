@@ -3,7 +3,6 @@
   inputs,
   lib,
   pkgs,
-  userConfig,
   ...
 }:
 
@@ -59,8 +58,6 @@ in
       ];
 
       flake-registry = flakeRegistry;
-
-      trusted-users = [ userConfig.home.username ];
 
       auto-optimise-store = true;
       http-connections = 128; # default: 25

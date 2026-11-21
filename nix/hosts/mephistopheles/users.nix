@@ -1,6 +1,4 @@
 {
-  config,
-  userConfig,
   ...
 }:
 
@@ -14,14 +12,5 @@
 
   users = {
     mutableUsers = false;
-
-    users = {
-      ilkecan = {
-        hashedPasswordFile = config.sops.secrets.ilkecan-hashed-password.path;
-        isNormalUser = true;
-        extraGroups = [ config.users.groups.wheel.name ];
-        shell = userConfig.home.defaultShell;
-      };
-    };
   };
 }

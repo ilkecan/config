@@ -1,5 +1,6 @@
 {
   config,
+  user,
   ...
 }:
 
@@ -22,7 +23,7 @@ in
         "--class"
         "alacritty-config"
         "--working-directory"
-        "${githubDir}/ilkecan/config"
+        "${homeDirectory}/${user.configFlake}"
       ];
     }
     {

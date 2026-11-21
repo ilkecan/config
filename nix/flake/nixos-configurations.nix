@@ -1,15 +1,29 @@
 {
   config,
   inputs,
+  lib,
+  records,
   self,
   withSystem,
   ...
 }:
 
 let
+  inherit (lib)
+    genAttrs
+    mapAttrs
+    ;
+
   mkNixosConfiguration =
-    system: modulesPath: userConfig:
+    name: configurationModule:
     let
+      hostRecord = records.hosts.${name};
+      inherit (hostRecord.meta) system;
+
+      host = hostRecord.data system;
+      users = genAttrs hostRecord.meta.users (user: records.users.${user}.data system);
+      owner = users.${hostRecord.meta.owner};
+
       module =
         {
           inputs',
@@ -34,17 +48,19 @@ let
 
             config.flake.nixosModules.default
 
-            modulesPath
+            configurationModule
           ];
 
           specialArgs = {
             inherit
+              host
               inputs
               inputs'
               lib
               lib'
+              owner
               self'
-              userConfig
+              users
               ;
           };
         };
@@ -52,9 +68,7 @@ let
     withSystem system module;
 in
 {
-  flake.nixosConfigurations = {
-    mephistopheles =
-      mkNixosConfiguration "x86_64-linux" "${self}/nix/hosts/mephistopheles"
-        config.flake.homeConfigurations.ilkecan.config;
-  };
+  flake.nixosConfigurations = mapAttrs mkNixosConfiguration (
+    lib._.repo.importablePaths "${self}/nix/hosts"
+  );
 }

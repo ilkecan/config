@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  userConfig,
+  owner,
   ...
 }:
 
@@ -25,8 +25,6 @@ in
   imports = importsFromDirectory ./.;
 
   networking = {
-    hostName = "mephistopheles";
-
     nameservers = [
       "127.0.0.1"
     ];
@@ -79,5 +77,5 @@ in
     };
   };
 
-  users.groups.networkmanager.members = [ userConfig.home.username ];
+  users.groups.networkmanager.members = [ owner.name ];
 }

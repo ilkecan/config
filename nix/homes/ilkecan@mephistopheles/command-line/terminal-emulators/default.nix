@@ -1,8 +1,13 @@
 {
-  config,
+  lib,
   ...
 }:
 
+let
+  inherit (lib._.ilkecan)
+    importsFromDirectory
+    ;
+in
 {
-  home.defaultTerminal = config.programs.alacritty.package;
+  imports = importsFromDirectory ./.;
 }

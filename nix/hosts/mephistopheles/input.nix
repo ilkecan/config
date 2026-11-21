@@ -1,7 +1,7 @@
 {
   config,
+  owner,
   pkgs,
-  userConfig,
   ...
 }:
 
@@ -26,7 +26,7 @@
   };
 
   users.groups = {
-    ${config.programs.ydotool.group}.members = [ userConfig.home.username ];
-    input.members = [ userConfig.home.username ];
+    ${config.programs.ydotool.group}.members = [ owner.name ];
+    input.members = [ owner.name ];
   };
 }

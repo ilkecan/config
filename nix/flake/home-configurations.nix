@@ -1,15 +1,32 @@
 {
   config,
   inputs,
+  lib,
+  records,
   self,
   withSystem,
   ...
 }:
 
 let
+  inherit (lib)
+    elemAt
+    mapAttrs
+    splitString
+    ;
+
   mkHomeConfiguration =
-    system: modulesPath: hostConfig:
+    name: configurationModule:
     let
+      parts = splitString "@" name;
+      userName = elemAt parts 0;
+      hostName = elemAt parts 1;
+
+      inherit (records.hosts.${hostName}.meta) system;
+
+      host = records.hosts.${hostName}.data system;
+      user = records.users.${userName}.data system;
+
       module =
         {
           inputs',
@@ -41,27 +58,25 @@ let
 
             config.flake.homeModules.default
 
-            modulesPath
+            configurationModule
           ];
 
           extraSpecialArgs = {
             inherit
-              hostConfig
+              host
               inputs
               inputs'
               lib'
               self'
+              user
               ;
-            osConfig = hostConfig; # keep this since it is an established HM convention
           };
         };
     in
     withSystem system module;
 in
 {
-  flake.homeConfigurations = {
-    ilkecan =
-      mkHomeConfiguration "x86_64-linux" "${self}/nix/homes/ilkecan@mephistopheles"
-        config.flake.nixosConfigurations.mephistopheles.config;
-  };
+  flake.homeConfigurations = mapAttrs mkHomeConfiguration (
+    lib._.repo.importablePaths "${self}/nix/homes"
+  );
 }
