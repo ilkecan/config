@@ -9,7 +9,7 @@ let
     writeNushellScript
     ;
 
-  fractalWallpaper = writeNushellScript "fractal-wallpaper.nu" ''
+  fractalWallpaper = writeNushellScript pkgs "fractal-wallpaper.nu" ''
     let wallpaper = ($env.XDG_STATE_HOME | path join fractalart wallpaper.bmp)
     mkdir ($wallpaper | path dirname)
 
