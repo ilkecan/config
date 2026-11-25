@@ -51,6 +51,8 @@ let
             inputs.nix-flatpak.homeManagerModules.nix-flatpak
             inputs.nix-index-database.homeModules.default
             inputs.nixcord.homeModules.nixcord
+            inputs.nur.repos.ilkecan.homeModules.byedpi
+            inputs.nur.repos.ilkecan.homeModules.omp
             inputs.nvf.homeManagerModules.default
             inputs.optnix.outputs.homeModules.optnix
             inputs.sops-nix.homeModules.sops
