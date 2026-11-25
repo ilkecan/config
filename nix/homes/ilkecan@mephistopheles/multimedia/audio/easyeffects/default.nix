@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   ...
 }:
 
@@ -17,7 +18,7 @@ in
     # https://github.com/wwmm/easyeffects/wiki/Community-Presets
     extraPresets = importTree {
       root = ./presets;
-      importFn = callExpression;
+      importFn = callExpression pkgs;
       depth = 1;
     };
   };
