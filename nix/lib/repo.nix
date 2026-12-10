@@ -16,6 +16,8 @@ let
     ;
 in
 {
+  hasPatches = spec: spec.pulls != [ ] || spec.patches or [ ] != [ ];
+
   importablePaths =
     dir:
     importTree {
@@ -27,6 +29,10 @@ in
       importFn = id;
       normalizeNameFn = removeSuffix ".nix";
     };
+
+  symlinkTo =
+    pkgs: name: path:
+    pkgs.runCommandLocal name { } "ln -s ${path} $out";
 
   types = {
     packageByName =

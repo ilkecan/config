@@ -15,7 +15,6 @@
     ../modules/flake # dogfood
 
     ./args
-    ./cachix.nix
     ./flake-modules.nix
     ./home-configurations.nix
     ./home-modules.nix

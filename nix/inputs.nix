@@ -24,6 +24,10 @@ let
     resolveFlakeLockNodeName
     ;
 
+  inherit (lib._.repo)
+    hasPatches
+    ;
+
   # NOTE: unfortunately there is no way to avoid hard-coded `system` yet
   # https://github.com/NixOS/nix/issues/3920
   system = "x86_64-linux";
@@ -110,7 +114,6 @@ let
     normalizeNameFn = removeSuffix ".nix";
   };
 
-  hasPatches = spec: spec.pulls != [ ] || spec.patches or [ ] != [ ];
   patchedInputs = mapAttrs (_: patchInput) (filterAttrs (_: hasPatches) patchSpecs);
 
   # Additive inputs (e.g. nixpkgs-patched) must always exist; without patches
