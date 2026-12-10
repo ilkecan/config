@@ -89,7 +89,6 @@
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs-unstable";
         systems.follows = "systems";
-        treefmt-nix.follows = "treefmt-nix";
       };
     };
     mcp-servers-nix = {
