@@ -9,6 +9,7 @@
     inputs.flake-parts.flakeModules.modules
     inputs.git-hooks.flakeModule
     inputs.home-manager.flakeModules.default
+    inputs.nur.repos.ilkecan.flakeModules.nix-fast-build
     inputs.nur.repos.ilkecan.flakeModules.per-system-flake-inputs
 
     ../modules/flake # dogfood
