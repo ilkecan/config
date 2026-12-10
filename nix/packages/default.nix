@@ -43,10 +43,6 @@ importNixpkgs inputs.nixpkgs [
   })
 
   (final: _prev: {
-    notashelf = {
-      inherit (inputs.flint.packages.${final.stdenv.hostPlatform.system}) flint;
-    };
-
     inherit (inputs.nix-ast-lint.packages.${final.stdenv.hostPlatform.system}) nix-ast-lint;
   })
 

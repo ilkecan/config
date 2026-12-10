@@ -305,26 +305,6 @@
         "type": "github"
       }
     },
-    "flint": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1787593025,
-        "narHash": "sha256-EWF7m/owKIFCafcx9CHOHFg1cmzNoqGHW4O44Fpgpd8=",
-        "owner": "NotAShelf",
-        "repo": "flint",
-        "rev": "f7068f0dd680a03a2e582e41f84edc209953bf6f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NotAShelf",
-        "repo": "flint",
-        "type": "github"
-      }
-    },
     "fromYaml": {
       "flake": false,
       "locked": {
@@ -920,7 +900,6 @@
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",
-        "flint": "flint",
         "git-hooks": "git-hooks",
         "home-manager": "home-manager",
         "impermanence": "impermanence",

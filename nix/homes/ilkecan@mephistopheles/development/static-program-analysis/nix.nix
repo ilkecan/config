@@ -11,7 +11,7 @@
     nixfmt # https://github.com/NixOS/nixfmt
     nixpkgs-hammering # https://github.com/jtojnar/nixpkgs-hammering
     nixpkgs-lint # https://github.com/nix-community/nixpkgs-lint
-    notashelf.flint # https://github.com/NotAShelf/flint
+    nur.repos.ilkecan.flake-input-linter # https://github.com/NotAShelf/flint
     statix # https://github.com/oppiliappan/statix
     vulnix # https://github.com/nix-community/vulnix
   ];
