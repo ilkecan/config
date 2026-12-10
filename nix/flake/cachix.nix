@@ -22,7 +22,7 @@ in
     push = {
       ilkecan = concatLists [
         (filter isPatchedFlakeInput (attrValues inputs))
-        (mapAttrsToList (_: v: v.apps.ci.program) config.allSystems)
+        (mapAttrsToList (_: v: v.apps.nix-fast-build.program) config.allSystems)
         (concatLists (mapAttrsToList (_: v: attrValues v.checks) config.allSystems))
       ];
     };
