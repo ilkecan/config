@@ -3,12 +3,15 @@
   ...
 }:
 
+let
+  name = "check-trufflehog";
+in
 {
   perSystem =
     { pkgs, ... }:
     {
-      checks.trufflehog =
-        pkgs.runCommand "trufflehog-check"
+      checks.${name} =
+        pkgs.runCommand name
           {
             nativeBuildInputs = with pkgs; [ trufflehog ];
             __impure = true;
