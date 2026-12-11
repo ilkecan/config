@@ -19,6 +19,7 @@ let
     ;
 
   inherit (lib._.ilkecan)
+    callFlake
     importTree
     isFlake
     resolveFlakeLockNodeName
@@ -35,28 +36,6 @@ let
     applyPatches
     fetchpatch2
     ;
-
-  # Reconstruct a flake from a source path and an already-resolved input set.
-  # This is what keeps flake outputs consistent with rewritten transitive inputs.
-  mkFlake =
-    {
-      srcPath,
-      sourceInfo,
-      flakeInputs,
-    }:
-    let
-      flake = import "${srcPath}/flake.nix";
-      outputs = flake.outputs ({ inherit self; } // flakeInputs);
-      self =
-        outputs
-        // sourceInfo
-        // {
-          _type = "flake";
-          inputs = flakeInputs;
-          inherit sourceInfo outputs;
-        };
-    in
-    self;
 
   # Apply local patches to a top-level input, then rebuild its outputs against
   # the canonical resolved graph rather than the original upstream inputs.
@@ -100,12 +79,12 @@ let
           dirtyShortRev = "${src.sourceInfo.shortRev}-dirty";
         };
     in
-    mkFlake {
-      srcPath = src';
-      inherit sourceInfo;
-      flakeInputs = mapAttrs (
+    callFlake {
+      inputs = mapAttrs (
         localName: resolveInput (resolveNodeName nodes.${topLevelNodeNames.${input}}.inputs.${localName})
       ) src.inputs;
+      inherit (src') outPath;
+      inherit sourceInfo;
     };
 
   patchSpecs = importTree {
@@ -160,19 +139,18 @@ let
   resolveFlake =
     nodeName: input:
     if isFlake input then
-      mkFlake {
-        srcPath = input.outPath;
-        sourceInfo = input.sourceInfo;
-        flakeInputs = mapAttrs (
+      callFlake {
+        inputs = mapAttrs (
           localName: resolveInput (resolveNodeName nodes.${nodeName}.inputs.${localName})
         ) input.inputs;
+        inherit (input) outPath sourceInfo;
       }
     else
       input;
 
   # Canonical resolved version of every raw top-level input: patched inputs use
   # their patched version; dirty inputs are rebuilt via resolveFlake; clean
-  # inputs are returned as-is (no mkFlake, no flake.outputs re-evaluation).
+  # inputs are returned as-is (no callFlake, no flake.outputs re-evaluation).
   resolvedTopLevel = mapAttrs (
     name: input:
     patchedInputs.${name} or (
