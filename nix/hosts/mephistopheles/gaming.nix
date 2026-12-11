@@ -30,18 +30,9 @@ in
       };
 
       protontricks.enable = true; # https://github.com/Matoking/protontricks
-
-      gamescopeSession = {
-        # https://github.com/Plagman/gamescope
-        enable = true;
-        env = {
-        };
-        args = [
-        ];
-        steamArgs = [
-        ];
-      };
     };
+
+    gamescope.enable = true; # https://github.com/ValveSoftware/gamescope
 
     gamemode = {
       enable = true;
