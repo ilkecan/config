@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  self',
   ...
 }:
 
@@ -14,7 +13,7 @@ let
 in
 {
   sops = {
-    defaultSopsFile = "${self'}/secrets/hosts/${config.networking.hostName}.yaml";
+    defaultSopsFile = ../../../secrets/hosts/${config.networking.hostName}.yaml;
 
     secrets = {
       github-access-token = { };
