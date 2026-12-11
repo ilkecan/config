@@ -47,6 +47,7 @@ let
             inputs.nixcord.homeModules.nixcord
             inputs.nur.repos.ilkecan.homeModules.byedpi
             inputs.nur.repos.ilkecan.homeModules.omp
+            inputs.nur.repos.ilkecan.homeModules.scopebuddy
             inputs.nvf.homeManagerModules.default
             inputs.optnix.outputs.homeModules.optnix
             inputs.sops-nix.homeModules.sops
