@@ -1,6 +1,5 @@
 {
   config,
-  user,
   ...
 }:
 
@@ -13,7 +12,6 @@ in
 {
   sops = {
     age.keyFile = "${homeDirectory}/.config/sops/age/keys.txt";
-    defaultSopsFile = ../../../secrets/users/${user.name}.yaml;
 
     secrets = {
       cachix-auth-token = { };

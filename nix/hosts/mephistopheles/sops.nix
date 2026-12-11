@@ -13,8 +13,6 @@ let
 in
 {
   sops = {
-    defaultSopsFile = ../../../secrets/hosts/${config.networking.hostName}.yaml;
-
     secrets = {
       github-access-token = { };
     };
