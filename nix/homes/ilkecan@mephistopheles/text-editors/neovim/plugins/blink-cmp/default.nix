@@ -4,21 +4,8 @@
   ...
 }:
 
-let
-  inherit (lib)
-    mkForce
-    ;
-
-  inherit (lib.generators)
-    mkLuaInline
-    ;
-
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
-in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   programs.nvf.settings.vim.autocomplete.blink-cmp = {
     enable = true;
@@ -27,7 +14,7 @@ in
     setupOpts = {
       keymap = {
         preset = "enter";
-        "<C-e>" = mkForce [
+        "<C-e>" = lib.mkForce [
           "cancel"
           "fallback"
         ];
@@ -37,7 +24,7 @@ in
         keyword.range = "full";
         trigger.show_on_backspace_in_keyword = true;
         list.selection.preselect = false;
-        menu.draw.columns = mkLuaInline ''
+        menu.draw.columns = lib.generators.mkLuaInline ''
           { { 'kind_icon' }, { 'label', 'label_description', gap = 1 }, { 'kind' } }
         '';
         documentation.auto_show = true;

@@ -10,10 +10,7 @@ let
     homeDirectory
     ;
 
-  inherit (lib)
-    mkIf
-    ;
 in
 {
-  programs.nh.flake = mkIf (user.configFlake != null) "${homeDirectory}/${user.configFlake}";
+  programs.nh.flake = lib.mkIf (user.configFlake != null) "${homeDirectory}/${user.configFlake}";
 }

@@ -7,40 +7,28 @@
 }:
 
 let
-  inherit (lib)
-    evalModules
-    filterAttrs
-    hasSuffix
-    mapAttrs
-    mapAttrs'
-    nameValuePair
-    readDir
-    readFile
-    removeSuffix
-    ;
-
   readRecord =
     class: path: specialArgs:
-    (evalModules {
+    (lib.evalModules {
       inherit class specialArgs;
       modules = [
         config.flake.modules.${class}.default
         {
           _file = path;
-          config = fromTOML (readFile path);
+          config = fromTOML (lib.readFile path);
         }
       ];
     }).config;
 
   tomlFiles =
     dir:
-    mapAttrs' (file: _: nameValuePair (removeSuffix ".toml" file) "${dir}/${file}") (
-      filterAttrs (file: type: type == "regular" && hasSuffix ".toml" file) (readDir dir)
+    lib.mapAttrs' (file: _: lib.nameValuePair (lib.removeSuffix ".toml" file) "${dir}/${file}") (
+      lib.filterAttrs (file: type: type == "regular" && lib.hasSuffix ".toml" file) (lib.readDir dir)
     );
 
   readRecords =
     class: dir:
-    mapAttrs (name: path: {
+    lib.mapAttrs (name: path: {
       meta = (readRecord class path { }).meta;
       data =
         system:

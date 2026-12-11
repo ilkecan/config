@@ -6,12 +6,6 @@
 }:
 
 let
-  inherit (lib)
-    concatStringsSep
-    genAttrs
-    mapAttrsToList
-    ;
-
   defaultSearchEngines = [
     "7esoorv3@alefvanoon.anonaddy.medefault" # libredirect
     "bing"
@@ -75,7 +69,7 @@ in
     ];
 
     engines =
-      genAttrs defaultSearchEngines (_: {
+      lib.genAttrs defaultSearchEngines (_: {
         metaData.hidden = true;
       })
       // {
@@ -170,7 +164,7 @@ in
                 q = "{searchTerms}";
                 udm = "14"; # https://udm14.org/
               };
-              query = concatStringsSep "&" (mapAttrsToList (n: v: "${n}=${v}") queryParams);
+              query = lib.concatStringsSep "&" (lib.mapAttrsToList (n: v: "${n}=${v}") queryParams);
             in
             [ { template = "https://www.google.com/search?${query}"; } ];
           iconMapObj."32" = "https://www.google.com/favicon.ico";

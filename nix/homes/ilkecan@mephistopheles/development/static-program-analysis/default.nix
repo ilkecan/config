@@ -4,13 +4,8 @@
   ...
 }:
 
-let
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
-in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   home.packages = with pkgs; [
     keep-sorted # https://github.com/google/keep-sorted

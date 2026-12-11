@@ -3,11 +3,6 @@
   ...
 }:
 
-let
-  inherit (lib.generators)
-    mkLuaInline
-    ;
-in
 {
   programs.nvf.settings.vim = {
     utility = {
@@ -17,10 +12,10 @@ in
           delete_to_trash = true;
           skip_confirm_for_simple_edits = true;
           keymaps = {
-            "y." = mkLuaInline ''
+            "y." = lib.generators.mkLuaInline ''
               { "actions.copy_entry_path", mode = "n" }
             '';
-            "yy" = mkLuaInline ''
+            "yy" = lib.generators.mkLuaInline ''
               {
                 callback = function()
                   local oil = require("oil")

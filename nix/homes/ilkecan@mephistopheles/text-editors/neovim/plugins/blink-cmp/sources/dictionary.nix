@@ -5,11 +5,6 @@
   ...
 }:
 
-let
-  inherit (lib.generators)
-    mkLuaInline
-    ;
-in
 {
   programs.nvf.settings.vim.extraPackages = with pkgs; [
     wordnet
@@ -57,7 +52,7 @@ in
 
   programs.nvf.settings.vim.autocomplete.blink-cmp = {
     setupOpts.sources.providers.dictionary = {
-      enabled = mkLuaInline ''
+      enabled = lib.generators.mkLuaInline ''
         function()
           return vim.tbl_contains({ 'markdown', 'text' }, vim.bo.filetype) or inside_comment_block()
         end

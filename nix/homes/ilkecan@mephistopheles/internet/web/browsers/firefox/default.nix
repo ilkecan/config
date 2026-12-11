@@ -6,16 +6,12 @@
 }:
 
 let
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
-
   inherit (config.xdg)
     configHome
     ;
 in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   home.packages = with pkgs; [
     nur.repos.vladexa.mozlz4 # https://github.com/jusw85/mozlz4

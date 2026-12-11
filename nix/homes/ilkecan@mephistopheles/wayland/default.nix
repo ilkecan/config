@@ -6,21 +6,11 @@
 }:
 
 let
-  inherit (lib)
-    id
-    mkIf
-    mkMerge
-    ;
-
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
-
   inherit (builtins)
     any
     ;
 
-  mozEnabled = any id (
+  mozEnabled = any lib.id (
     map (x: config.programs.${x}.enable) [
       "firefox"
       "thunderbird"
@@ -28,7 +18,7 @@ let
   );
 in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   dbus.packages = with pkgs; [
     nautilus # required for xdg-desktop-portal-gnome's FileChooser to work properly
@@ -45,15 +35,15 @@ in
       xwayland-satellite # https://github.com/Supreeeme/xwayland-satellite
     ];
 
-    sessionVariables = mkMerge [
+    sessionVariables = lib.mkMerge [
       {
         NIXOS_OZONE_WL = 1;
       }
-      (mkIf mozEnabled {
+      (lib.mkIf mozEnabled {
         MOZ_ENABLE_WAYLAND = 1;
         MOZ_USE_XINPUT2 = 1;
       })
-      (mkIf config.qt.enable {
+      (lib.mkIf config.qt.enable {
         QT_QPA_PLATFORM = "wayland";
       })
       # NOTE: custom keyboard layout doesn't work as of 2026-01-10.

@@ -5,38 +5,22 @@
 }:
 
 let
-  inherit (lib)
-    filterAttrs
-    mapAttrs'
-    nameValuePair
-    removeSuffix
-    ;
-
-  inherit (lib._.ilkecan)
-    importTree
-    ;
-
-  inherit (lib._.repo)
-    hasPatches
-    symlinkTo
-    ;
-
-  patchSpecs = importTree {
+  patchSpecs = lib._.ilkecan.importTree {
     root = ../../../inputs;
     depth = 1;
-    normalizeNameFn = removeSuffix ".nix";
+    normalizeNameFn = lib.removeSuffix ".nix";
   };
 in
 {
   perSystem =
     { pkgs, ... }:
     {
-      checks = mapAttrs' (
+      checks = lib.mapAttrs' (
         name: _:
         let
           checkName = "input-${name}";
         in
-        nameValuePair checkName (symlinkTo pkgs checkName inputs.${name})
-      ) (filterAttrs (_: hasPatches) patchSpecs);
+        lib.nameValuePair checkName (lib._.repo.symlinkTo pkgs checkName inputs.${name})
+      ) (lib.filterAttrs (_: lib._.repo.hasPatches) patchSpecs);
     };
 }

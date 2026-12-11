@@ -9,11 +9,6 @@
 }:
 
 let
-  inherit (lib)
-    genAttrs
-    mapAttrs
-    ;
-
   mkNixosConfiguration =
     name: configurationModule:
     let
@@ -21,7 +16,7 @@ let
       inherit (hostRecord.meta) system;
 
       host = hostRecord.data system;
-      users = genAttrs hostRecord.meta.users (user: records.users.${user}.data system);
+      users = lib.genAttrs hostRecord.meta.users (user: records.users.${user}.data system);
       owner = users.${hostRecord.meta.owner};
 
       module =
@@ -68,7 +63,7 @@ let
     withSystem system module;
 in
 {
-  flake.nixosConfigurations = mapAttrs mkNixosConfiguration (
+  flake.nixosConfigurations = lib.mapAttrs mkNixosConfiguration (
     lib._.repo.importablePaths "${self}/nix/hosts"
   );
 }

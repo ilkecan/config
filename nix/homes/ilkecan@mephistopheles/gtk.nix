@@ -6,10 +6,6 @@
 }:
 
 let
-  inherit (lib)
-    attrVals
-    ;
-
   toUri = protocol: path: "${protocol}://${path}";
   toFile = toUri "file";
   userDirs = [
@@ -37,7 +33,7 @@ in
     };
 
     gtk3 = {
-      bookmarks = map toFile (attrVals userDirs config.xdg.userDirs);
+      bookmarks = map toFile (lib.attrVals userDirs config.xdg.userDirs);
     };
 
     gtk4 = {

@@ -5,11 +5,6 @@
   ...
 }:
 
-let
-  inherit (lib.generators)
-    mkLuaInline
-    ;
-in
 {
   programs.nvf.settings.vim = {
     extraPlugins = {
@@ -35,7 +30,7 @@ in
           "minifiles"
           "netrw"
         ];
-        callback = mkLuaInline ''
+        callback = lib.generators.mkLuaInline ''
           function()
             vim.keymap.set("n", "<Leader>as", vim.cmd.ClaudeCodeTreeAdd, { desc = "Add file", buffer = true })
           end

@@ -8,14 +8,10 @@ let
     concatStringsSep
     ;
 
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
-
   comSepList = concatStringsSep ",";
 in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   programs.firefox = {
     profiles.ilkecan.settings = {

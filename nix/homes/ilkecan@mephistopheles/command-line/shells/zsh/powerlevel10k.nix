@@ -7,11 +7,6 @@
 }:
 
 let
-  inherit (lib)
-    mkBefore
-    mkMerge
-    ;
-
   inherit (config.xdg)
     cacheHome
     ;
@@ -21,8 +16,8 @@ in
 {
   home.packages = [ pkg ];
 
-  programs.zsh.initContent = mkMerge [
-    (mkBefore ''
+  programs.zsh.initContent = lib.mkMerge [
+    (lib.mkBefore ''
       # Powerlevel10k instant prompt
       # https://github.com/romkatv/powerlevel10k#how-do-i-configure-instant-prompt
 

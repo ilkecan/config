@@ -5,15 +5,10 @@
   ...
 }:
 
-let
-  inherit (lib.generators)
-    mkLuaInline
-    ;
-in
 {
   programs.nvf.settings.vim.autocomplete.blink-cmp = {
     setupOpts.sources.providers.conventional_commits = {
-      enabled = mkLuaInline ''
+      enabled = lib.generators.mkLuaInline ''
         function()
             return vim.bo.filetype == 'gitcommit'
         end

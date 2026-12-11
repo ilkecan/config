@@ -5,10 +5,6 @@
 }:
 
 let
-  inherit (lib)
-    mkOrder
-    ;
-
   inherit (config.xdg)
     stateHome
     ;
@@ -17,7 +13,7 @@ let
 in
 {
   programs.zsh = {
-    initContent = mkOrder 571 ''
+    initContent = lib.mkOrder 571 ''
       # history search
       autoload -Uz \
         up-line-or-beginning-search \

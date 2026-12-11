@@ -6,11 +6,6 @@
 }:
 
 let
-  inherit (lib)
-    mapAttrsToList
-    concatStringsSep
-    ;
-
   cfg = config.sops;
 
   nixAccessTokens = {
@@ -28,7 +23,7 @@ in
     templates = {
       nix-access-tokens = {
         content = ''
-          access-tokens = ${concatStringsSep " " (mapAttrsToList (n: v: "${n}=${v}") nixAccessTokens)}
+          access-tokens = ${lib.concatStringsSep " " (lib.mapAttrsToList (n: v: "${n}=${v}") nixAccessTokens)}
         '';
         group = config.users.groups.wheel.name;
         mode = "0440";

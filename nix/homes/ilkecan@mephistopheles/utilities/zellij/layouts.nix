@@ -5,14 +5,6 @@
 }:
 
 let
-  inherit (lib)
-    removeSuffix
-    ;
-
-  inherit (lib._.ilkecan)
-    importTree
-    ;
-
   panes = {
     bar = {
       pane = {
@@ -106,10 +98,10 @@ let
   };
 in
 {
-  programs.zellij.layouts = importTree {
+  programs.zellij.layouts = lib._.ilkecan.importTree {
     root = ./layouts;
     depth = 1;
     importFn = x: import x { inherit panes tabs; };
-    normalizeNameFn = removeSuffix ".nix";
+    normalizeNameFn = lib.removeSuffix ".nix";
   };
 }

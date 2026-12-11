@@ -8,15 +8,6 @@
 }:
 
 let
-  inherit (lib)
-    attrNames
-    escapeShellArg
-    genAttrs
-    genAttrs'
-    mergeAttrsList
-    nameValuePair
-    ;
-
   configFlake = "${config.home.homeDirectory}/${user.configFlake}";
 
   # Use `options-list-cmd` instead of `options-list-file` to keep the home
@@ -31,7 +22,7 @@ let
     let
       apply = "x: builtins.filter (o: o.visible && !o.internal) (${libExpr}.optionAttrSetToDocList (${optionsExpr}))";
     in
-    "nix eval --json ${flake}#${attrPath} --apply ${escapeShellArg apply}";
+    "nix eval --json ${flake}#${attrPath} --apply ${lib.escapeShellArg apply}";
 
   mkEvaluator = flake: attrPath: "nix eval ${flake}#${attrPath}.{{ .Option }}";
 
@@ -81,12 +72,12 @@ in
         scopes = {
           "flake-parts" = mkFlakePartsScope configFlake;
         }
-        // mergeAttrsList [
-          (genAttrs' self'.debug.systems (
-            x: nameValuePair "flake-parts.${x}" (mkFlakePartsPerSystemScope configFlake x)
+        // lib.mergeAttrsList [
+          (lib.genAttrs' self'.debug.systems (
+            x: lib.nameValuePair "flake-parts.${x}" (mkFlakePartsPerSystemScope configFlake x)
           ))
-          (genAttrs (attrNames self'.homeConfigurations) (mkHomeManagerScope configFlake))
-          (genAttrs (attrNames self'.nixosConfigurations) (mkNixosScope configFlake))
+          (lib.genAttrs (lib.attrNames self'.homeConfigurations) (mkHomeManagerScope configFlake))
+          (lib.genAttrs (lib.attrNames self'.nixosConfigurations) (mkNixosScope configFlake))
         ];
       };
     };
