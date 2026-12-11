@@ -33,7 +33,9 @@ let
     nixpkgs: extraOverlays:
     import nixpkgs {
       inherit localSystem config;
-      overlays = sharedOverlays ++ extraOverlays;
+      # `import` skips the version info that the nixpkgs flake adds to its
+      # `lib` and `legacyPackages`.
+      overlays = [ (_: _: { inherit (nixpkgs) lib; }) ] ++ sharedOverlays ++ extraOverlays;
     };
 in
 importNixpkgs inputs.nixpkgs [
