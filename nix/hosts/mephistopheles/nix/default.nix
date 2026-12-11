@@ -7,39 +7,29 @@
 }:
 
 let
-  inherit (lib)
-    importJSON
-    mapAttrs
-    mapAttrsToList
-    toJSON
-    ;
+  lock = lib.importJSON "${inputs.self}/flake.lock";
 
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    resolveFlakeLockNodeName
-    ;
+  resolveNodeName = lib._.ilkecan.resolveFlakeLockNodeName lock;
 
-  lock = importJSON "${inputs.self}/flake.lock";
-
-  resolveNodeName = resolveFlakeLockNodeName lock;
-
-  pins = mapAttrs (
+  pins = lib.mapAttrs (
     _: inputSpec: lock.nodes.${resolveNodeName inputSpec}.locked
   ) lock.nodes.${lock.root}.inputs;
 
-  flakeRegistry = pkgs.writeText "flake-registry.json" (toJSON {
-    version = 2;
-    flakes = mapAttrsToList (id: to: {
-      from = {
-        type = "indirect";
-        inherit id;
-      };
-      inherit to;
-    }) pins;
-  });
+  flakeRegistry = pkgs.writeText "flake-registry.json" (
+    lib.toJSON {
+      version = 2;
+      flakes = lib.mapAttrsToList (id: to: {
+        from = {
+          type = "indirect";
+          inherit id;
+        };
+        inherit to;
+      }) pins;
+    }
+  );
 in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   nix = {
     package = pkgs.unstable.nixVersions.latest;

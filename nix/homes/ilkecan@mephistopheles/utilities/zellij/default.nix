@@ -3,17 +3,8 @@
   ...
 }:
 
-let
-  inherit (lib)
-    mkOrder
-    ;
-
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
-in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   programs = {
     zellij = {
@@ -32,7 +23,7 @@ in
     };
 
     # before Powerlevel10k instant prompt
-    zsh.initContent = mkOrder 100 ''
+    zsh.initContent = lib.mkOrder 100 ''
       auto_zellij() {
         if [[ -z "$ZELLIJ" ]]; then
           file=".zellij-layout-name.txt"

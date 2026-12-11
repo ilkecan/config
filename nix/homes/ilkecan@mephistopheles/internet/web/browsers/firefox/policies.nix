@@ -11,10 +11,6 @@ let
     concatMap
     ;
 
-  inherit (lib)
-    genAttrs
-    ;
-
   cfg = config.programs.firefox;
   extensionIds = concatMap (x: attrNames x.extensions.settings) (attrValues cfg.profiles);
 in
@@ -56,7 +52,7 @@ in
     ExtensionSettings = {
       "*".installation_mode = "blocked";
     }
-    // genAttrs extensionIds (_: {
+    // lib.genAttrs extensionIds (_: {
       installation_mode = "force_installed";
       private_browsing = true;
       default_area = "navbar";

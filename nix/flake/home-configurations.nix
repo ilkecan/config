@@ -9,18 +9,12 @@
 }:
 
 let
-  inherit (lib)
-    elemAt
-    mapAttrs
-    splitString
-    ;
-
   mkHomeConfiguration =
     name: configurationModule:
     let
-      parts = splitString "@" name;
-      userName = elemAt parts 0;
-      hostName = elemAt parts 1;
+      parts = lib.splitString "@" name;
+      userName = lib.elemAt parts 0;
+      hostName = lib.elemAt parts 1;
 
       inherit (records.hosts.${hostName}.meta) system;
 
@@ -78,7 +72,7 @@ let
     withSystem system module;
 in
 {
-  flake.homeConfigurations = mapAttrs mkHomeConfiguration (
+  flake.homeConfigurations = lib.mapAttrs mkHomeConfiguration (
     lib._.repo.importablePaths "${self}/nix/homes"
   );
 }

@@ -8,12 +8,9 @@
 let
   opt = options.programs.dank-material-shell;
 
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
 in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   home.packages = with pkgs; [
     unstable.dux-search

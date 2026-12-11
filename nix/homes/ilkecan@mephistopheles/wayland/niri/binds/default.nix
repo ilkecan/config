@@ -5,18 +5,10 @@
 }:
 
 let
-  inherit (lib)
-    mkForce
-    ;
-
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
-
   terminal = user.terminal.meta.mainProgram;
 in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   programs.niri.settings.binds = {
     "Ctrl+WheelScrollLeft".action.focus-monitor-left = [ ];
@@ -26,7 +18,7 @@ in
       action.spawn = terminal;
     };
 
-    "Print".action = mkForce {
+    "Print".action = lib.mkForce {
       spawn = [
         "dms"
         "ipc"
@@ -35,7 +27,7 @@ in
         "screenshot"
       ];
     };
-    "Ctrl+Print".action = mkForce {
+    "Ctrl+Print".action = lib.mkForce {
       spawn = [
         "dms"
         "ipc"
@@ -44,7 +36,7 @@ in
         "screenshotScreen"
       ];
     };
-    "Alt+Print".action = mkForce {
+    "Alt+Print".action = lib.mkForce {
       spawn = [
         "dms"
         "ipc"

@@ -4,11 +4,6 @@
   ...
 }:
 
-let
-  inherit (lib)
-    mkForce
-    ;
-in
 {
   home.packages = with pkgs; [
     rubyPackages.solargraph
@@ -40,7 +35,7 @@ in
         #       };
         #     };
         #   };
-        solargraph.cmd = mkForce [
+        solargraph.cmd = lib.mkForce [
           "solargraph"
           "stdio"
         ];

@@ -4,13 +4,8 @@
   ...
 }:
 
-let
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
-in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   programs.nvf = {
     enable = true;

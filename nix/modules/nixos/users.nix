@@ -6,19 +6,12 @@
   ...
 }:
 
-let
-  inherit (lib)
-    mapAttrs
-    mapAttrs'
-    nameValuePair
-    ;
-in
 {
-  sops.secrets = mapAttrs' (
-    name: _: nameValuePair "${name}-hashed-password" { neededForUsers = true; }
+  sops.secrets = lib.mapAttrs' (
+    name: _: lib.nameValuePair "${name}-hashed-password" { neededForUsers = true; }
   ) users;
 
-  users.users = mapAttrs (name: user: {
+  users.users = lib.mapAttrs (name: user: {
     hashedPasswordFile = config.sops.secrets."${name}-hashed-password".path;
     isNormalUser = true;
     inherit (user) shell;

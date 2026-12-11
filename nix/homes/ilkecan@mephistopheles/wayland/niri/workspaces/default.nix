@@ -5,12 +5,6 @@
 }:
 
 let
-  inherit (lib)
-    flatten
-    imap1
-    listToAttrs
-    ;
-
   outputs = [
     ./dp-3.nix
     ./edp-1.nix
@@ -21,7 +15,7 @@ let
     let
       inherit (import file) output workspaces;
     in
-    imap1 (mkWorkspace output) workspaces;
+    lib.imap1 (mkWorkspace output) workspaces;
 
   mkWorkspace = output: index: name: {
     name = "${output}_${toString index}_${name}";
@@ -32,5 +26,5 @@ let
   };
 in
 {
-  programs.niri.settings.workspaces = listToAttrs (flatten (map importOutput outputs));
+  programs.niri.settings.workspaces = lib.listToAttrs (lib.flatten (map importOutput outputs));
 }

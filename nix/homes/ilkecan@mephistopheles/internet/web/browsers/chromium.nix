@@ -10,11 +10,7 @@ let
     fetchurl
     ;
 
-  inherit (lib)
-    versions
-    ;
-
-  browserVersion = versions.major config.programs.chromium.package.version;
+  browserVersion = lib.versions.major config.programs.chromium.package.version;
   createChromiumExtension =
     {
       id,

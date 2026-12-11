@@ -4,15 +4,10 @@
   ...
 }:
 
-let
-  inherit (lib)
-    mkOrder
-    ;
-in
 {
   home.packages = with pkgs; [ zsh-autosuggestions ];
 
-  programs.zsh.initContent = mkOrder 701 ''
+  programs.zsh.initContent = lib.mkOrder 701 ''
     export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE="20"
   '';
 

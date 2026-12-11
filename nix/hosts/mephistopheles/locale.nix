@@ -6,14 +6,9 @@
 }:
 
 let
-  inherit (lib)
-    getExe
-    head
-    match
-    mkDefault
-    ;
-
-  geoProviderHost = head (match "https?://([^/:]+).*" config.services.geoclue2.geoProviderUrl);
+  geoProviderHost = lib.head (
+    lib.match "https?://([^/:]+).*" config.services.geoclue2.geoProviderUrl
+  );
 in
 {
   location.provider = "geoclue2";
@@ -32,10 +27,10 @@ in
   # delay its start until the provider resolves.
   # https://github.com/maxbrunet/automatic-timezoned/issues/599#issuecomment-6321617969
   systemd.services.geoclue.serviceConfig = {
-    ExecStartPre = "${getExe pkgs.getent} hosts ${geoProviderHost}";
+    ExecStartPre = "${lib.getExe pkgs.getent} hosts ${geoProviderHost}";
     Restart = "on-failure";
     RestartSec = 3;
   };
 
-  time.timeZone = mkDefault "Europe/Istanbul";
+  time.timeZone = lib.mkDefault "Europe/Istanbul";
 }

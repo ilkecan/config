@@ -4,13 +4,8 @@
   ...
 }:
 
-let
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
-in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   boot = {
     kernel.sysctl."kernel.sysrq" = 1; # https://wiki.nixos.org/wiki/Linux_kernel#Enable_SysRq

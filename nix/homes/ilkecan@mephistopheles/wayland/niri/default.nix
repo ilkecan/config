@@ -8,12 +8,9 @@
 let
   cfg = config.programs.niri;
 
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
 in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   programs.niri = {
     enable = true;

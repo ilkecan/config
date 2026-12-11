@@ -5,11 +5,7 @@
 }:
 
 let
-  inherit (lib'.ilkecan)
-    writeNushellScript
-    ;
-
-  fractalWallpaper = writeNushellScript pkgs "fractal-wallpaper.nu" ''
+  fractalWallpaper = lib'.ilkecan.writeNushellScript pkgs "fractal-wallpaper.nu" ''
     let wallpaper = ($env.XDG_STATE_HOME | path join fractalart wallpaper.bmp)
     mkdir ($wallpaper | path dirname)
 

@@ -5,13 +5,8 @@
   ...
 }:
 
-let
-  inherit (lib)
-    mkIf
-    ;
-in
 {
-  home.sessionVariables = mkIf config.programs.dank-material-shell.enable {
+  home.sessionVariables = lib.mkIf config.programs.dank-material-shell.enable {
     DMS_SCREENSHOT_EDITOR = "satty";
   };
 

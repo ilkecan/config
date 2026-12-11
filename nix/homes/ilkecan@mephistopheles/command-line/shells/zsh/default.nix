@@ -5,18 +5,6 @@
 }:
 
 let
-  inherit (lib)
-    concatLines
-    escapeShellArg
-    mapAttrsToList
-    mkMerge
-    mkOrder
-    ;
-
-  inherit (lib._.ilkecan)
-    importsFromDirectory
-    ;
-
   inherit (config.xdg)
     cacheHome
     configHome
@@ -38,21 +26,21 @@ let
   };
 in
 {
-  imports = importsFromDirectory ./.;
+  imports = lib._.ilkecan.importsFromDirectory ./.;
 
   programs.zsh = {
     enable = true;
     dotDir = "${configHome}/zsh";
 
-    initContent = mkMerge [
-      (mkOrder 531 ''
+    initContent = lib.mkMerge [
+      (lib.mkOrder 531 ''
         ## ZLE key bindings
-        ${concatLines (mapAttrsToList (n: v: "bindkey '${n}' ${v}") keyBindings)}
+        ${lib.concatLines (lib.mapAttrsToList (n: v: "bindkey '${n}' ${v}") keyBindings)}
       '')
 
-      (mkOrder 951 ''
+      (lib.mkOrder 951 ''
         ## aliases
-        ${concatLines (mapAttrsToList (n: v: "alias ${n}=${escapeShellArg v}") aliases)}
+        ${lib.concatLines (lib.mapAttrsToList (n: v: "alias ${n}=${lib.escapeShellArg v}") aliases)}
       '')
 
       ''

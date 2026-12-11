@@ -3,17 +3,12 @@
   ...
 }:
 
-let
-  inherit (lib)
-    mkForce
-    ;
-in
 {
   security = {
     pam.services = {
       login.rules.auth = {
-        fprintd.control = mkForce "required";
-        unix.control = mkForce "required";
+        fprintd.control = lib.mkForce "required";
+        unix.control = lib.mkForce "required";
         deny.enable = false;
       };
 

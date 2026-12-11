@@ -3,12 +3,6 @@
   ...
 }:
 
-let
-  inherit (lib.generators)
-    mkLuaInline
-    ;
-in
-
 {
   programs.nvf.settings.vim = {
     autocmds = [
@@ -16,7 +10,7 @@ in
         desc = "https://neovim.io/doc/user/lua.html#vim.hl.on_yank()";
         event = [ "TextYankPost" ];
         pattern = [ "*" ];
-        callback = mkLuaInline ''
+        callback = lib.generators.mkLuaInline ''
           function(_args)
             vim.hl.on_yank {
               higroup = 'Visual',
@@ -29,7 +23,7 @@ in
         desc = "https://github.com/neovim/neovim/issues/16339#issuecomment-1457394370";
         event = [ "BufRead" ];
         pattern = [ "*" ];
-        callback = mkLuaInline ''
+        callback = lib.generators.mkLuaInline ''
           function(opts)
             vim.api.nvim_create_autocmd('BufWinEnter', {
               once = true,

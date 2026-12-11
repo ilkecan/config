@@ -6,10 +6,6 @@
 }:
 
 let
-  inherit (lib)
-    concatStringsSep
-    ;
-
   cfg = config.programs.claude-code;
   pkg = pkgs.unstable.claude-code;
 
@@ -63,7 +59,7 @@ in
         };
         env = {
           # Undocumented; "-" turns a capability off for every model.
-          CLAUDE_CODE_MODEL_CAPABILITIES = concatStringsSep "," [
+          CLAUDE_CODE_MODEL_CAPABILITIES = lib.concatStringsSep "," [
             "-quizzical_shore" # keep the "summary" hint on narration even if the server enables it
           ];
         };

@@ -4,21 +4,15 @@
   ...
 }:
 
-let
-  inherit (lib._.ilkecan)
-    callExpression
-    importTree
-    ;
-in
 {
   services.easyeffects = {
     # https://github.com/wwmm/easyeffects
     enable = true;
 
     # https://github.com/wwmm/easyeffects/wiki/Community-Presets
-    extraPresets = importTree {
+    extraPresets = lib._.ilkecan.importTree {
       root = ./presets;
-      importFn = callExpression pkgs;
+      importFn = lib._.ilkecan.callExpression pkgs;
       depth = 1;
     };
   };
