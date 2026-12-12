@@ -22,7 +22,6 @@ let
       module =
         {
           inputs',
-          lib',
           pkgs,
           self',
           ...
@@ -51,7 +50,6 @@ let
               inputs
               inputs'
               lib
-              lib'
               owner
               self'
               users
