@@ -24,7 +24,6 @@ let
       module =
         {
           inputs',
-          lib',
           pkgs,
           self',
           ...
@@ -62,7 +61,6 @@ let
               host
               inputs
               inputs'
-              lib'
               self'
               user
               ;
