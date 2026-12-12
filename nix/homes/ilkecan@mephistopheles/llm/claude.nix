@@ -12,6 +12,15 @@ let
   # The file the HM module generates from `settings`; the path is hardcoded there.
   moduleSettingsFile = "${cfg.configDir}/settings.json";
   hmSettingsFile = "${cfg.configDir}/hm-settings.json";
+
+  # The server can replace the text a model writes before a tool call with a
+  # summary. Claude Code 2.1.346 addresses this with the exact paragraph below,
+  # but only for models with the `fable_5_mitigations` capability.
+  #
+  # Use `grep -a -o -P 'Text you write between tool calls.{0,400}'` to update.
+  finalMessagePrompt = pkgs.writeText "claude-code-final-message-prompt.txt" ''
+    Text you write between tool calls may not be shown to the user. Everything the user needs from this turn, including answers, summaries, findings, conclusions, and deliverables, must be in the final text message of your turn, with no tool calls after it. Keep text between tool calls to brief status notes. If something important appeared only mid-turn or in your thinking, restate it in that final message.
+  '';
 in
 {
   home = {
@@ -35,7 +44,9 @@ in
         paths = [ pkg ];
         nativeBuildInputs = [ pkgs.makeWrapper ];
         postBuild = ''
-          wrapProgram $out/bin/claude --add-flags "--settings ${hmSettingsFile}"
+          wrapProgram $out/bin/claude \
+            --add-flags "--settings ${hmSettingsFile}" \
+            --add-flags "--append-system-prompt-file ${finalMessagePrompt}"
         '';
       };
 
