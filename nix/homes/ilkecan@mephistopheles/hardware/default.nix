@@ -17,6 +17,7 @@
     hwinfo
     inxi
     libva-utils
+    lm_sensors
     mesa-demos # for `eglinfo`
     pciutils
     usbutils # for `lsusb`
