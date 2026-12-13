@@ -8,7 +8,9 @@
   programs.scopebuddy = {
     # https://github.com/OpenGamingCollective/ScopeBuddy
     enable = true;
-    package = pkgs.unstable.scopebuddy;
+    # Build against Steam's nixpkgs because binaries using another glibc build
+    # can't load Steam's preloaded overlay (libGL.so.1 not found).
+    package = pkgs.callPackage (pkgs.unstable.path + "/pkgs/by-name/sc/scopebuddy/package.nix") { };
 
     environment = {
       LC_CTYPE = "en_US.UTF-8";
