@@ -20,5 +20,6 @@
     };
   };
 
+  # Root is locked, so the emergency shell is unusable.
   systemd.enableEmergencyMode = false;
 }
