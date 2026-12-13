@@ -19,6 +19,7 @@
     ast-grep # https://github.com/ast-grep/ast-grep
     bottom
     brightnessctl
+    difftastic
     fastfetch
     fd
     file
@@ -27,17 +28,16 @@
     magic-wormhole
     microfetch
     ncdu
+    nodejs_latest
+    oscar # https://www.sleepfiles.com/OSCAR/
     page
     patchelf
     python3
-    nodejs_latest
     ripgrep
-    difftastic
     scrcpy
     sd
     trash-cli
     tree
-    unstable.oscar # https://www.sleepfiles.com/OSCAR/
     xq-xml
   ];
 

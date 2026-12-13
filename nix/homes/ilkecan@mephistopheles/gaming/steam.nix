@@ -5,7 +5,7 @@
 
 {
   home.packages = with pkgs; [
-    samira # https://github.com/jsnli/Samira
+    patched.samira # https://github.com/jsnli/Samira
     steamcmd
   ];
 }

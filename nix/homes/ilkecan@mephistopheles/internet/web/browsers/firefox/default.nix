@@ -19,10 +19,6 @@ in
 
   programs.firefox = {
     enable = true;
-    package = pkgs.wrapFirefox (pkgs.firefox-unwrapped.override {
-      pipewireSupport = true;
-    }) { };
-
     configPath = "${configHome}/mozilla/firefox";
 
     betterfox = {

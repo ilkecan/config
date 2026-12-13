@@ -8,7 +8,7 @@
   imports = lib._.ilkecan.importsFromDirectory ./.;
 
   home.packages = with pkgs; [
-    unstable.devenv
+    devenv
     prek # https://github.com/j178/prek
     yaak
   ];

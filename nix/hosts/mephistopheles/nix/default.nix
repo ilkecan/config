@@ -32,7 +32,7 @@ in
   imports = lib._.ilkecan.importsFromDirectory ./.;
 
   nix = {
-    package = pkgs.unstable.nixVersions.latest;
+    package = pkgs.nixVersions.latest;
     channel.enable = false;
 
     extraOptions = ''

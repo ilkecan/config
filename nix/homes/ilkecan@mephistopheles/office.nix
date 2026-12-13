@@ -5,7 +5,7 @@
 
 {
   home.packages = with pkgs; [
-    libreoffice-fresh
+    libreoffice
     hunspell
     hunspellDicts.en_US-large
     hunspellDicts.tr_TR
