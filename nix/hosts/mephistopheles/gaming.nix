@@ -8,10 +8,6 @@ let
   notifySend = "${pkgs.libnotify}/bin/notify-send";
 in
 {
-  environment.systemPackages = with pkgs; [
-    gamescope-wsi # HDR won't work without this
-  ];
-
   programs = {
     steam = {
       enable = true;
@@ -28,7 +24,11 @@ in
       protontricks.enable = true; # https://github.com/Matoking/protontricks
     };
 
-    gamescope.enable = true; # https://github.com/ValveSoftware/gamescope
+    gamescope = {
+      # https://github.com/ValveSoftware/gamescope
+      enable = true;
+      enableWsi = true; # needed for HDR
+    };
 
     gamemode = {
       enable = true;
