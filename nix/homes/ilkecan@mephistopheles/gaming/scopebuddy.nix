@@ -8,6 +8,7 @@
   programs.scopebuddy = {
     # https://github.com/OpenGamingCollective/ScopeBuddy
     enable = true;
+    package = pkgs.unstable.scopebuddy;
 
     environment = {
       LC_CTYPE = "en_US.UTF-8";
