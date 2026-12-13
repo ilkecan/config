@@ -49,6 +49,7 @@ let
             inputs.nvf.homeManagerModules.default
             inputs.optnix.outputs.homeModules.optnix
             inputs.sops-nix.homeModules.sops
+            inputs.steam-config-nix.homeModules.default
             inputs.stylix.homeModules.stylix
 
             config.flake.homeModules.default
