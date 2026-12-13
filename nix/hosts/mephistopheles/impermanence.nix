@@ -44,6 +44,7 @@
     directories = [
       "/etc/NetworkManager/system-connections" # networking.networkmanager.enable
       "/var/lib/bluetooth" # hardware.bluetooth.enable
+      "/var/lib/fail2ban" # services.fail2ban.enable
       "/var/lib/fprint" # services.fprintd.enable
       "/var/lib/fwupd" # fwupdmgr update
       "/var/lib/iwd" # networking.wireless.iwd.enable
