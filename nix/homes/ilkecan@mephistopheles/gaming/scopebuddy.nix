@@ -39,6 +39,13 @@
     ];
 
     apps = {
+      # Idle Calibur
+      "1674890".environment.TZ = null;
+
+      # Limbus Company
+      "1973530" = { };
+
+      # Slay the Spire
       "646570".gamescopeArgs = [
         "-W"
         "3840"
@@ -48,7 +55,19 @@
         "120"
       ];
 
-      "1674890".environment.TZ = null;
+      # Terraria
+      "105600" = {
+        environment.SDL_AUDIODRIVER = "alsa";
+        gamescopeArgs = [
+          "--expose-wayland"
+          "-W"
+          "1920"
+          "-H"
+          "1080"
+          "-r"
+          "120"
+        ];
+      };
     };
   };
 }
