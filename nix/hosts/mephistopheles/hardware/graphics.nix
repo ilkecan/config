@@ -1,4 +1,5 @@
 {
+  pkgs,
   ...
 }:
 
@@ -11,6 +12,11 @@
     graphics = {
       enable = true;
       enable32Bit = true;
+      # Built from the system's nixpkgs since the driver is loaded into every
+      # graphical program.
+      # TODO: remove once nixpkgs' Mesa includes commit 0d6029ef5d8.
+      package = pkgs.callPackage ../../../packages/patched/mesa.nix { };
+      package32 = pkgs.pkgsi686Linux.callPackage ../../../packages/patched/mesa.nix { };
     };
 
     intel-gpu-tools.enable = true; # for `intel_gpu_top`
