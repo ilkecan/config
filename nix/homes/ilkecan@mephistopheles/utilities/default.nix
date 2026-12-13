@@ -10,6 +10,7 @@
     atuin = {
       enable = true;
       flags = [
+        "--disable-ctrl-r" # leave Ctrl-R to fzf's history widget
       ];
 
       daemon = {

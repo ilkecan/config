@@ -44,8 +44,12 @@
     mpdris2 = {
       # https://github.com/szclsya/mpdris2-rs
       enable = true;
-      multimediaKeys = true;
-      notifications = true;
+      settings = {
+        Bling = {
+          mmkeys = true;
+          notify = true;
+        };
+      };
     };
   };
 }

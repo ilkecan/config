@@ -13,12 +13,12 @@ in
   imports = lib._.ilkecan.importsFromDirectory ./.;
 
   home.packages = with pkgs; [
-    unstable.dux-search
+    dux-search
   ];
 
   programs.dank-material-shell = {
     enable = true;
-    package = pkgs.unstable.dux-shell;
+    package = pkgs.dux-shell;
 
     # Core features
     enableAudioWavelength = true; # Audio visualizer (cava)

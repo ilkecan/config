@@ -6,6 +6,7 @@
 {
   programs.nushell = {
     enable = true;
+    loadSessionVariables = true;
 
     plugins = with pkgs.nushellPlugins; [
       # bson # https://github.com/Kissaki/nu_plugin_bson

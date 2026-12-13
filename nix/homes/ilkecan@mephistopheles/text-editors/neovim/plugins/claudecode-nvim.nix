@@ -9,7 +9,7 @@
   programs.nvf.settings.vim = {
     extraPlugins = {
       claudecode-nvim = {
-        package = pkgs.unstable.vimPlugins.claudecode-nvim;
+        package = pkgs.vimPlugins.claudecode-nvim;
         setup = ''
           require("claudecode").setup({
             terminal = {

@@ -5,7 +5,7 @@
 
 {
   home.packages = with pkgs; [
-    gcr
+    gcr_3 # gnome-keyring's unlock dialog (gcr-prompter). gcr_4 does not ship it.
     seahorse
   ];
 
