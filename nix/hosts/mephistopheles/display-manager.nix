@@ -14,7 +14,7 @@
     };
   };
 
-  programs.regreet = {
+  services.displayManager.regreet = {
     # https://github.com/rharish101/ReGreet
     enable = true;
     settings = {
