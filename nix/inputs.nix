@@ -9,6 +9,7 @@ let
     attrNames
     attrValues
     elem
+    fileContents
     filterAttrs
     importJSON
     intersectAttrs
@@ -35,6 +36,8 @@ let
   inherit (inputs.nixpkgs.legacyPackages.${system})
     applyPatches
     fetchpatch2
+    nix
+    runCommand
     ;
 
   # Apply local patches to a top-level input, then rebuild its outputs against
@@ -64,16 +67,24 @@ let
         allowSubstitutes = true;
       };
 
-      # The upstream narHash and rev no longer describe the patched tree. Mark
-      # the rev dirty like Nix does for a modified git checkout. Drop narHash:
-      # computing it needs another IFD and nothing reads it.
+      # Pure evaluation cannot hash a directory, so a derivation computes the
+      # NAR hash of the patched tree and evaluation reads it back (IFD).
+      narHash = fileContents (
+        runCommand "${name}-nar-hash" { nativeBuildInputs = [ nix ]; } ''
+          nix-hash --type sha256 --sri ${src'} > $out
+        ''
+      );
+
+      # Describe the patched tree like Nix describes a modified git checkout.
+      # The upstream rev no longer applies and is marked dirty, while narHash
+      # covers the patched contents.
       sourceInfo =
         removeAttrs src.sourceInfo [
-          "narHash"
           "rev"
           "shortRev"
         ]
         // {
+          inherit narHash;
           inherit (src') outPath;
           dirtyRev = "${src.sourceInfo.rev}-dirty";
           dirtyShortRev = "${src.sourceInfo.shortRev}-dirty";
