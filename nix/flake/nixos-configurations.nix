@@ -18,46 +18,45 @@ let
       host = hostRecord.data system;
       users = lib.genAttrs hostRecord.meta.users (user: records.users.${user}.data system);
       owner = users.${hostRecord.meta.owner};
-
-      module =
-        {
-          inputs',
-          pkgs,
-          self',
-          ...
-        }:
-        inputs.nixpkgs.lib.nixosSystem {
-          modules = [
-            inputs.nixpkgs.nixosModules.readOnlyPkgs
-            { nixpkgs.pkgs = pkgs; }
-
-            inputs.disko.nixosModules.disko
-            inputs.impermanence.nixosModules.impermanence
-            inputs.nix-gaming.nixosModules.pipewireLowLatency
-            inputs.nix-gaming.nixosModules.platformOptimizations
-            inputs.nix-gaming.nixosModules.wine
-            inputs.nixos-cli.nixosModules.nixos-cli
-            inputs.sops-nix.nixosModules.sops
-
-            config.flake.nixosModules.default
-
-            configurationModule
-          ];
-
-          specialArgs = {
-            inherit
-              host
-              inputs
-              inputs'
-              lib
-              owner
-              self'
-              users
-              ;
-          };
-        };
     in
-    withSystem system module;
+    withSystem system (
+      {
+        inputs',
+        pkgs,
+        self',
+        ...
+      }:
+      inputs.nixpkgs.lib.nixosSystem {
+        modules = [
+          inputs.nixpkgs.nixosModules.readOnlyPkgs
+          { nixpkgs.pkgs = pkgs; }
+
+          inputs.disko.nixosModules.disko
+          inputs.impermanence.nixosModules.impermanence
+          inputs.nix-gaming.nixosModules.pipewireLowLatency
+          inputs.nix-gaming.nixosModules.platformOptimizations
+          inputs.nix-gaming.nixosModules.wine
+          inputs.nixos-cli.nixosModules.nixos-cli
+          inputs.sops-nix.nixosModules.sops
+
+          config.flake.nixosModules.default
+
+          configurationModule
+        ];
+
+        specialArgs = {
+          inherit
+            host
+            inputs
+            inputs'
+            lib
+            owner
+            self'
+            users
+            ;
+        };
+      }
+    );
 in
 {
   flake.nixosConfigurations = lib.mapAttrs mkNixosConfiguration (
