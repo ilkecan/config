@@ -1,11 +1,10 @@
 {
-  lib,
   pkgs,
   ...
 }:
 
 let
-  fractalWallpaper = lib._.ilkecan.writeNushellScript pkgs "fractal-wallpaper.nu" ''
+  fractalWallpaper = pkgs.writers.writeNu "fractal-wallpaper.nu" ''
     let wallpaper = ($env.XDG_STATE_HOME | path join fractalart wallpaper.bmp)
     mkdir ($wallpaper | path dirname)
 
