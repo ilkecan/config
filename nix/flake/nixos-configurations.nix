@@ -23,7 +23,6 @@ let
         {
           inputs',
           lib',
-          lib,
           pkgs,
           self',
           ...
