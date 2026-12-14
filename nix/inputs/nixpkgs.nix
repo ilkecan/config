@@ -11,5 +11,9 @@
       number = "599225";
       hash = "sha256-5hj4yn01vt92VaqHAaGsmJBRalHlZ3CTJKionXdDcoM=";
     } # [Backport release-26.11] nixos/plymouth: don't create empty emergency.service unit
+    {
+      number = "602405";
+      hash = "sha256-vChILaG2zYp2OnFr1evX6jh6+fX1deipEyfOe4SRs/Y=";
+    } # nixos/geoclue2: configure the ip source added in geoclue 2.8
   ];
 }
