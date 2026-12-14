@@ -16,6 +16,11 @@ in
 {
   imports = lib._.ilkecan.importsFromDirectory ./.;
 
+  # NetworkManager handles DHCP, so skip facter's per-interface
+  # `networking.interfaces` entries.
+  # https://github.com/NixOS/nixpkgs/issues/495271
+  hardware.facter.detected.dhcp.enable = false;
+
   networking = {
     nameservers = [
       "127.0.0.1"
