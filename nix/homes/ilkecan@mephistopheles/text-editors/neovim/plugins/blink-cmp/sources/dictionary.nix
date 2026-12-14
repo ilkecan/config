@@ -12,7 +12,7 @@
 
   # https://github.com/Kaiser-Yang/blink-cmp-dictionary#how-to-enable-this-plugin-for-comment-blocks-or-specific-file-types-only
   programs.nvf.settings.vim.luaConfigRC.blink-cmp-dictionary = ''
-    function inside_comment_block()
+    function is_inside_comment_block()
         if vim.api.nvim_get_mode().mode ~= 'i' then
             return false
         end
@@ -54,7 +54,7 @@
     setupOpts.sources.providers.dictionary = {
       enabled = lib.generators.mkLuaInline ''
         function()
-          return vim.tbl_contains({ 'markdown', 'text' }, vim.bo.filetype) or inside_comment_block()
+          return vim.tbl_contains({ 'markdown', 'text' }, vim.bo.filetype) or is_inside_comment_block()
         end
       '';
       min_keyword_length = 3;

@@ -79,15 +79,12 @@ in
 
       do
         -- close the current buffer or quit
-        local function forceDelete()
-          local result = vim.api.nvim_get_mode()
-          local isTerminalMode = result.mode == "nt"
-
-          return isTerminalMode
+        local function isTerminalMode()
+          return vim.api.nvim_get_mode().mode == "nt"
         end
 
         local function CloseBufferOrQuit()
-          local ok, result = pcall(vim.api.nvim_buf_delete, 0, { force = forceDelete() })
+          local ok, result = pcall(vim.api.nvim_buf_delete, 0, { force = isTerminalMode() })
 
           if not ok then
             vim.api.nvim_err_writeln(result)
