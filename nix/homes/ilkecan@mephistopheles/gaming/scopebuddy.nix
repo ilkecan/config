@@ -15,6 +15,11 @@
     environment = {
       LC_CTYPE = "en_US.UTF-8";
       LC_MESSAGES = "en_US.UTF-8";
+
+      # Steam sets MANGOHUD=1 for its games. In gamescope, `--mangoapp`
+      # replaces that Vulkan layer and also covers OpenGL games.
+      MANGOHUD = null;
+
       QT_QPA_PLATFORMTHEME = "";
       XKB_DEFAULT_LAYOUT = "us";
       XKB_DEFAULT_VARIANT = "colemak";
@@ -27,6 +32,7 @@
       "1080"
       "-r"
       "120"
+      "--mangoapp"
     ];
 
     commandPrefix = [
@@ -53,6 +59,7 @@
         "2160"
         "-r"
         "120"
+        "--mangoapp"
       ];
 
       # Terraria
@@ -66,6 +73,7 @@
           "1080"
           "-r"
           "120"
+          "--mangoapp"
         ];
       };
     };
