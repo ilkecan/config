@@ -19,7 +19,6 @@
     mangohud = {
       # https://github.com/flightlessmango/MangoHud
       enable = true;
-      enableSessionWide = true;
       settings = {
         no_display = true;
       };

@@ -14,6 +14,10 @@ in
       package = pkgs.steam.override {
         # https://github.com/Supreeeme/xwayland-satellite/issues/150#issuecomment-2847677630
         extraArgs = "-system-composer";
+
+        extraEnv = {
+          MANGOHUD = "1";
+        };
       };
 
       platformOptimizations = {
