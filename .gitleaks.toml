@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "OpenPGP fingerprints are public identifiers"
+regexes = ['''^76CC66062AEBDD5C34CB1797FA2693580F3C44C5$''']
