@@ -22,7 +22,6 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-hardware.url = "github:ilkecan/nixos-hardware/lenovo-thinkpad-e14-gen7-intel";
     nur = {
       url = "github:nix-community/NUR";
       inputs = {

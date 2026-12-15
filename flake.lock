@@ -729,22 +729,6 @@
         "type": "github"
       }
     },
-    "nixos-hardware": {
-      "locked": {
-        "lastModified": 1765712189,
-        "narHash": "sha256-jhKreVaTQIAoJbIgqVSF8O8+9+VRJXrLIH72EX5qer8=",
-        "owner": "ilkecan",
-        "repo": "nixos-hardware",
-        "rev": "bc0b1207e68d116cf117945c0a88ba89a10a5251",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ilkecan",
-        "ref": "lenovo-thinkpad-e14-gen7-intel",
-        "repo": "nixos-hardware",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797089183,
@@ -916,7 +900,6 @@
         "nix-index-database": "nix-index-database",
         "nixcord": "nixcord",
         "nixos-cli": "nixos-cli",
-        "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "nixpkgs-python": "nixpkgs-python",
         "nixpkgs-ruby": "nixpkgs-ruby",
