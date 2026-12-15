@@ -1,15 +1,10 @@
 {
-  pkgs,
+  lib,
   ...
 }:
 
 {
-  home.packages = with pkgs; [
-    gcr_3 # gnome-keyring's unlock dialog (gcr-prompter). gcr_4 does not ship it.
-    seahorse
-  ];
-
-  services = {
-    gnome-keyring.enable = true;
-  };
+  # No Secret Service provider is wanted. niri-flake's home-manager module
+  # enables gnome-keyring unconditionally.
+  services.gnome-keyring.enable = lib.mkForce false;
 }
