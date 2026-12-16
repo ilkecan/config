@@ -16,6 +16,7 @@
         };
 
         show_startup_tips = false;
+        on_quit = "quit";
       };
 
       themes = {
