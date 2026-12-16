@@ -212,6 +212,32 @@
     };
   };
 
+  # Scoped to this flake instead of set system-wide to avoid slowing down
+  # unrelated builds.
+  nixConfig = {
+    # Default priority is 40, see:
+    # https://nix.dev/manual/nix/2.18/command-ref/conf-file#conf-substituters
+    extra-substituters = [
+      "https://nix-community.cachix.org?priority=41"
+
+      "https://cache.numtide.com?priority=42"
+      "https://nix-gaming.cachix.org?priority=43"
+
+      # NUR
+      "https://ilkecan.cachix.org?priority=44"
+      "https://rycee.cachix.org?priority=45"
+    ];
+    extra-trusted-public-keys = [
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
+
+      "ilkecan.cachix.org-1:hXb7Vo9EzaXiEb0elvG6Tt5TrP3zrcadyoX8c+lbeCY="
+      "rycee.cachix.org-1:TiiXyeSk0iRlzlys4c7HiXLkP3idRf20oQ/roEUAh/A="
+    ];
+  };
+
   outputs =
     inputs:
     let
