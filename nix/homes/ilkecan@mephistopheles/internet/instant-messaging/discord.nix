@@ -5,7 +5,7 @@
 {
   programs.nixcord = {
     enable = true;
-    discord.enable = false;
+    discord.electron.enable = false;
     dorion = {
       enable = true;
       cacheCss = true;
