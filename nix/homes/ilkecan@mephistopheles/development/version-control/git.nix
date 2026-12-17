@@ -9,7 +9,7 @@
 
     signing = {
       format = "openpgp";
-      key = "76CC66062AEBDD5C34CB1797FA2693580F3C44C5";
+      key = config.programs.gpg.settings.default-key;
       signByDefault = true;
     };
 
