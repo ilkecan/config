@@ -20,6 +20,7 @@
     ];
 
     settings = {
+      default-key = "76CC66062AEBDD5C34CB1797FA2693580F3C44C5";
     };
   };
 
