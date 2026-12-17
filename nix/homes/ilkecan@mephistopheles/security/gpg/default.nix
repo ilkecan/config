@@ -1,18 +1,14 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
 
-let
-  inherit (config.xdg)
-    dataHome
-    ;
-in
 {
   programs.gpg = {
     enable = true;
-    homedir = "${dataHome}/gnupg";
+    homedir = "${config.xdg.dataHome}/gnupg";
     mutableKeys = false;
     mutableTrust = false;
 
@@ -30,5 +26,22 @@ in
   services.gpg-agent = {
     enable = true;
     pinentry.package = pkgs.pinentry-qt;
+    defaultCacheTtl = lib._.ilkecan.INT_MAX;
+    maxCacheTtl = lib._.ilkecan.INT_MAX;
+  };
+
+  systemd.user.services.gpg-agent-clear-cache = {
+    Unit = {
+      Description = "Clear the gpg-agent passphrase cache when the session locks";
+    };
+
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${lib.getExe' config.programs.gpg.package "gpgconf"} --reload gpg-agent";
+    };
+
+    Install = {
+      WantedBy = [ "lock.target" ];
+    };
   };
 }
