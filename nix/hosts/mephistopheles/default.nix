@@ -8,6 +8,11 @@
 
   services = {
     gvfs.enable = true; # required for "Trash"
+    systemd-lock-handler = {
+      # https://git.sr.ht/~whynothugo/systemd-lock-handler
+      # starts the user-level lock.target when the session locks
+      enable = true;
+    };
     udisks2.enable = true; # required for udiskie
   };
 
