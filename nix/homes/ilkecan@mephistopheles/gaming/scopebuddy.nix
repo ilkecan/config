@@ -4,6 +4,16 @@
   ...
 }:
 
+let
+  # Xwayland initially starts with its built-in `us` QWERTY keymap and
+  # gamescope only pushes its configured keymap on first keyboard focus. Wine
+  # detects the keymap at startup and doesn't pick up the change, so it can be
+  # too late. Set it explicitly before Proton starts to avoid this race.
+  xwayland-colemak = pkgs.writeShellScript "xwayland-colemak" ''
+    ${lib.getExe pkgs.setxkbmap} -layout us -variant colemak
+    exec "$@"
+  '';
+in
 {
   programs.scopebuddy = {
     # https://github.com/OpenGamingCollective/ScopeBuddy
@@ -23,6 +33,7 @@
       XKB_DEFAULT_VARIANT = "colemak";
     };
 
+    # gamescope uses the last `-W` and `-H`
     gamescopeArgs = [
       "-W"
       "1920"
@@ -33,14 +44,9 @@
       "--mangoapp"
     ];
 
-    commandPrefix = [
-      "gamemoderun"
-      # set gamescope's Xwayland keymap before Proton starts (it boots as `us` QWERTY)
-      "sh"
-      "-c"
-      ''${lib.getExe pkgs.setxkbmap} -layout us -variant colemak; exec "$@"''
-      "sh"
-    ];
+    extraConfig = ''
+      command="gamemoderun ${xwayland-colemak} $command"
+    '';
 
     apps = {
       # Idle Calibur
@@ -50,29 +56,17 @@
       "1973530" = { };
 
       # Slay the Spire
-      "646570".gamescopeArgs = [
+      "646570".extraGamescopeArgs = [
         "-W"
         "3840"
         "-H"
         "2160"
-        "-r"
-        "120"
-        "--mangoapp"
       ];
 
       # Terraria
       "105600" = {
         environment.SDL_AUDIODRIVER = "alsa";
-        gamescopeArgs = [
-          "--expose-wayland"
-          "-W"
-          "1920"
-          "-H"
-          "1080"
-          "-r"
-          "120"
-          "--mangoapp"
-        ];
+        extraGamescopeArgs = [ "--expose-wayland" ];
       };
     };
   };
